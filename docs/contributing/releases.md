@@ -36,7 +36,7 @@ keep them reviewable. There are no external Go dependencies to update yet.
 
 The copied release workflow prepares a draft for an existing stable tag reachable
 from main. Leave `RELEASE_ENABLED` unset until a release is ready. Before enabling
-it, configure the `release` environment and tag protections, and update all
+it, configure the `Release` environment and tag protections, and update all
 availability statements to match what will actually ship.
 
 The workflow verifies tag ancestry, checks the selected commit on Linux/macOS,

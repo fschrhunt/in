@@ -4,7 +4,7 @@ name: Report
 # that workflow passes again. Add a workflow here when it should be watched.
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] -- runs trusted default-branch code and reads only run metadata
-    workflows: [ci]
+    workflows: [CI]
     types: [completed]
 
 permissions: {}
@@ -22,6 +22,6 @@ jobs:
       actions: read
       issues: write
     steps:
-      - uses: arocomputer/actions/report@602b09a319731ddc01ffd7ee0a4b16922ccd44c0 # main
+      - uses: fschrhunt/actions/report@6a1df51a00bd727451d5fe8b9aca4f62b9dd84ed # main
         with:
           token: ${{ github.token }}
