@@ -24,3 +24,12 @@ body:
       label: Expected and actual behavior
     validations:
       required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      description: Where it happens. It labels the issue.
+      multiple: true
+      options:
+        - macOS
+        - Linux
