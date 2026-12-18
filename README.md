@@ -56,6 +56,7 @@ It preserves existing browser overrides and refuses conflicting SSH login hooks.
 ## Development
 
 ```sh
+./x hooks   # once per clone: the pre-commit hook
 ./x check
 ./x integration
 ./x clients

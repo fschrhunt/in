@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 # Reject unsupported task arguments instead of silently ignoring them.
 usage() {
-  echo 'usage: ./x [fmt [--check]|check|test|integration|clients|prove --laptop HOST --server HOST [--client CLIENT] [--browser] [--report PATH]|compatibility|docs|build|release-check [vX.Y.Z]|dist vX.Y.Z]' >&2
+  echo 'usage: ./x [fmt [--check]|check|test|integration|clients|prove --laptop HOST --server HOST [--client CLIENT] [--browser] [--report PATH]|compatibility|docs|build|release-check [vX.Y.Z]|dist vX.Y.Z|hooks]' >&2
   exit 2
 }
 
@@ -20,6 +20,10 @@ case "$task" in
       files=$(find cmd -name '*.go' -exec gofmt -l {} +)
       if [ -n "$files" ]; then printf 'Run ./x fmt:\n%s\n' "$files" >&2; exit 1; fi
     else usage; fi
+    ;;
+  hooks)
+    [ "$#" -eq 0 ] || usage
+    npx --yes husky@9.1.7; printf 'Pre-commit hook installed (Husky).\n'
     ;;
   check)
     [ "$#" -eq 0 ] || usage
